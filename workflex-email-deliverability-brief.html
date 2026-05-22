@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Deliverability — WorkFlex Team Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f9f8f6;
+    color: #1a1a1a;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid #e8e5e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-weight: 600;
+    font-size: 14px;
+    color: #1a1a1a;
+  }
+
+  .nav-logo span { color: #d94f2b; }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: #888;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+
+  .nav-link:hover { background: #f3f1ee; color: #1a1a1a; }
+  .nav-link.active { background: #1a1a1a; color: #fff; }
+
+  /* SLIDES */
+  .slide {
+    min-height: 100vh;
+    padding: 96px 48px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid #e8e5e0;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .slide-num {
+    font-size: 12px;
+    font-weight: 500;
+    color: #bbb;
+    margin-bottom: 32px;
+    letter-spacing: 0.05em;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d94f2b;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+  }
+
+  h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+    color: #1a1a1a;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    color: #666;
+    max-width: 540px;
+    line-height: 1.65;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+
+  /* META ROW */
+  .meta-row {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    padding-top: 32px;
+    border-top: 1px solid #e8e5e0;
+  }
+
+  .meta-item label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 4px;
+  }
+
+  .meta-item span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    background: #fff7e6;
+    color: #b45309;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid #fde68a;
+  }
+
+  .status-pill::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #f59e0b;
+    animation: blink 1.8s infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* PILLARS */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .pillar {
+    background: #fff;
+    border: 1px solid #e8e5e0;
+    border-radius: 12px;
+    padding: 28px 24px;
+  }
+
+  .pillar-icon { font-size: 24px; margin-bottom: 14px; display: block; }
+
+  .pillar-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+  }
+
+  .pillar-body {
+    font-size: 13.5px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 4px;
+  }
+
+  .tag-orange { background: #fff3ee; color: #d94f2b; }
+  .tag-amber { background: #fffbeb; color: #92400e; }
+  .tag-green { background: #f0fdf4; color: #166534; }
+  .tag-grey { background: #f3f4f6; color: #6b7280; }
+
+  /* ALERT */
+  .alert {
+    background: #fff;
+    border: 1px solid #e8e5e0;
+    border-left: 3px solid #d94f2b;
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 14px;
+  }
+
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  .alert strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .alert p { font-size: 13.5px; color: #666; line-height: 1.6; }
+
+  .alert-amber { border-left-color: #f59e0b; }
+  .alert-green { border-left-color: #22c55e; }
+
+  /* PROGRESS */
+  .progress-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .pcol {
+    background: #fff;
+    border: 1px solid #e8e5e0;
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .pcol-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0ede8;
+  }
+
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-g { background: #22c55e; }
+  .dot-a { background: #f59e0b; animation: blink 1.8s infinite; }
+  .dot-n { background: #d1d5db; }
+
+  .pitem {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #555;
+  }
+
+  .pitem-check { flex-shrink: 0; font-size: 13px; margin-top: 1px; }
+  .pitem strong { display: block; color: #1a1a1a; font-weight: 500; font-size: 13px; }
+
+  /* COMPARISON */
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+    margin-bottom: 32px;
+    align-items: stretch;
+  }
+
+  .comp-side {
+    background: #fff;
+    border: 1px solid #e8e5e0;
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .comp-side.old { border-top: 3px solid #fca5a5; }
+  .comp-side.new { border-top: 3px solid #86efac; }
+
+  .comp-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .comp-label.old { color: #dc2626; }
+  .comp-label.new { color: #16a34a; }
+
+  .comp-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ccc;
+    font-size: 18px;
+  }
+
+  .comp-item {
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .comp-item::before { content: '–'; position: absolute; left: 0; color: #ccc; }
+  .comp-item strong { color: #1a1a1a; font-weight: 500; }
+
+  /* RESOURCES */
+  .res-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .res-card {
+    background: #fff;
+    border: 1px solid #e8e5e0;
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .res-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+  }
+
+  .res-card-body {
+    font-size: 13.5px;
+    color: #666;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  /* RACI TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid #e8e5e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 24px;
+  }
+
+  th {
+    background: #f9f8f6;
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #999;
+    border-bottom: 1px solid #e8e5e0;
+  }
+
+  td {
+    padding: 11px 16px;
+    color: #555;
+    border-bottom: 1px solid #f0ede8;
+  }
+
+  td:first-child { color: #1a1a1a; font-weight: 500; }
+  tr:last-child td { border-bottom: none; }
+
+  /* NEXT STEPS */
+  .next-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .next-item {
+    background: #fff;
+    border: 1px solid #e8e5e0;
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .next-num {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d94f2b;
+    background: #fff3ee;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .next-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+  }
+
+  .next-body {
+    font-size: 13.5px;
+    color: #666;
+    line-height: 1.55;
+  }
+
+  .next-owner {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #aaa;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid #e8e5e0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #bbb;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 800px) {
+    nav { padding: 0 20px; }
+    .slide { padding: 80px 20px 60px; }
+    .pillars, .progress-cols, .res-grid { grid-template-columns: 1fr; }
+    .comparison { grid-template-columns: 1fr; }
+    .comp-arrow { display: none; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 24px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Work<span>Flex</span> — Email Deliverability</div>
+  <div class="nav-links">
+    <a href="#s1" class="nav-link active">Intro</a>
+    <a href="#s2" class="nav-link">What & Why</a>
+    <a href="#s3" class="nav-link">Progress</a>
+    <a href="#s4" class="nav-link">Mindset</a>
+    <a href="#s5" class="nav-link">Resources</a>
+    <a href="#s6" class="nav-link">Next Steps</a>
+  </div>
+</nav>
+
+<!-- 01 INTRO -->
+<div class="slide" id="s1">
+  <div class="slide-num">01 / 06</div>
+  <div class="eyebrow">Internal Team Brief</div>
+  <h1>Our emails aren't reaching people.<br>Here's what we're doing about it.</h1>
+  <p class="subtitle">Emails are silently not arriving — to prospects, to contacts in active deals, and to existing clients. This is urgent and we're treating it as such. This brief covers what's broken, what we've done, and what needs to happen next.</p>
+  <div class="meta-row">
+    <div class="meta-item"><label>Status</label><span class="status-pill">Active · Urgent</span></div>
+  </div>
+</div>
+
+<!-- 02 WHAT & WHY -->
+<div class="slide" id="s2">
+  <div class="slide-num">02 / 06</div>
+  <div class="eyebrow">Understanding the problem</div>
+  <h2>Email deliverability has three dimensions</h2>
+
+  <div class="pillars">
+    <div class="pillar">
+      <span class="pillar-icon">⚙️</span>
+      <div class="pillar-title">Technical</div>
+      <div class="pillar-body">DNS records (SPF, DKIM, DMARC), domain architecture, sending servers. The foundation. If this is broken, nothing else matters. Currently being audited and fixed with our external partner.</div>
+      <span class="tag tag-amber">In progress</span>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">✍️</span>
+      <div class="pillar-title">Content</div>
+      <div class="pillar-body">What we actually send — templates, tone, link density, personalisation level. All existing sequences are burned from overuse. Every template needs to be rewritten. Replies matter more than opens.</div>
+      <span class="tag tag-orange">Action needed</span>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">📊</span>
+      <div class="pillar-title">Monitoring</div>
+      <div class="pillar-body">Ongoing visibility into domain health — DMARC reports, inbox placement tests, bounce tracking. Without this, problems grow silently until a deal is already lost. Now being set up properly.</div>
+      <span class="tag tag-green">Being set up</span>
+    </div>
+  </div>
+
+  <div class="alert">
+    <span class="alert-icon">⚠️</span>
+    <div>
+      <strong>This is not a quick technical fix. It's a company-wide mindset shift.</strong>
+      <p>How every team member sends email — volume, tone, links, timing — directly affects whether our emails reach anyone at all. The technical layer is being fixed. But the bigger change is behavioural, and it needs alignment across the whole team to stick.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 03 PROGRESS -->
+<div class="slide" id="s3">
+  <div class="slide-num">03 / 06</div>
+  <div class="eyebrow">Where we stand</div>
+  <h2>Done, in progress, and still to do</h2>
+
+  <div class="progress-cols">
+    <div class="pcol">
+      <div class="pcol-header"><div class="dot dot-g"></div> Completed</div>
+      <div class="pitem"><span class="pitem-check">✓</span><div><strong>External partner signed</strong>Senders engaged for 3-month consulting at $5,000 flat fee</div></div>
+      <div class="pitem"><span class="pitem-check">✓</span><div><strong>DMARC monitoring restored</strong>We can now see all sending sources across our domains</div></div>
+      <div class="pitem"><span class="pitem-check">✓</span><div><strong>Amazon SES fixed</strong>Platform transactional emails now pass SPF and DKIM</div></div>
+      <div class="pitem"><span class="pitem-check">✓</span><div><strong>HubSpot tracking white-labelled</strong>Tracking links now come from our domain, not HubSpot's</div></div>
+      <div class="pitem"><span class="pitem-check">✓</span><div><strong>All outbound sequences paused</strong>No more templated sequences until infrastructure is clean</div></div>
+      <div class="pitem"><span class="pitem-check">✓</span><div><strong>Seed list test run</strong>Results encouraging — domain less burned than feared</div></div>
+    </div>
+
+    <div class="pcol">
+      <div class="pcol-header"><div class="dot dot-a"></div> In Progress</div>
+      <div class="pitem"><span class="pitem-check" style="color:#f59e0b">◉</span><div><strong>Domain architecture decision</strong>What sends from workflex.com vs getworkflex.com</div></div>
+      <div class="pitem"><span class="pitem-check" style="color:#f59e0b">◉</span><div><strong>Enterprise prospect domain audit</strong>Dame checking security gateways used by our key prospects</div></div>
+      <div class="pitem"><span class="pitem-check" style="color:#f59e0b">◉</span><div><strong>Test send campaign</strong>Building segment of recently engaged contacts for a reputation-building send</div></div>
+      <div class="pitem"><span class="pitem-check" style="color:#f59e0b">◉</span><div><strong>Unknown sender investigation</strong>SparkPost appearing in DMARC — source unknown, needs ID</div></div>
+      <div class="pitem"><span class="pitem-check" style="color:#f59e0b">◉</span><div><strong>Client onboarding whitelist step</strong>Adding domain whitelisting to client IT onboarding</div></div>
+    </div>
+
+    <div class="pcol">
+      <div class="pcol-header"><div class="dot dot-n"></div> Still To Do</div>
+      <div class="pitem"><span class="pitem-check" style="color:#d1d5db">○</span><div><strong>Rewrite all email sequences</strong>All templates treated as burned — full rewrite in EN and DE</div></div>
+      <div class="pitem"><span class="pitem-check" style="color:#d1d5db">○</span><div><strong>Email sending policy</strong>One document with rules for every team on volume, links, tone</div></div>
+      <div class="pitem"><span class="pitem-check" style="color:#d1d5db">○</span><div><strong>Appoint long-term internal owner</strong>One person accountable for email health across all teams</div></div>
+      <div class="pitem"><span class="pitem-check" style="color:#d1d5db">○</span><div><strong>Domain migration to workflex.com</strong>Transactional and 1:1 only — outbound stays on getworkflex.com</div></div>
+      <div class="pitem"><span class="pitem-check" style="color:#d1d5db">○</span><div><strong>BDR sending rules enforced</strong>Volume limits, timing rules, tool guidelines for all reps</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 MINDSET SHIFT -->
+<div class="slide" id="s4">
+  <div class="slide-num">04 / 06</div>
+  <div class="eyebrow">The biggest change</div>
+  <h2>From high-volume templates to precision sending</h2>
+
+  <div class="comparison">
+    <div class="comp-side old">
+      <div class="comp-label old">❌ What we did</div>
+      <div class="comp-item"><strong>High volume, same template</strong> — recycled across all BDRs, all sequences, for months</div>
+      <div class="comp-item"><strong>Burner domains</strong> — throwaway lookalike addresses that flagged us as phishing to security buyers</div>
+      <div class="comp-item"><strong>No monitoring</strong> — problems grew silently until active deals were affected</div>
+      <div class="comp-item"><strong>Track everything</strong> — open pixels and lots of links, generating spam signals</div>
+      <div class="comp-item"><strong>Hard CTAs</strong> — "Book a call Friday?" as a cold opener to compliance officers</div>
+      <div class="comp-item"><strong>Everyone owns email</strong> — meaning nobody does</div>
+    </div>
+    <div class="comp-arrow">→</div>
+    <div class="comp-side new">
+      <div class="comp-label new">✓ What we should do now</div>
+      <div class="comp-item"><strong>Low volume, deep personalisation</strong> — research the person, reference something real and specific. Never the same email twice.</div>
+      <div class="comp-item"><strong>Clean domain architecture</strong> — workflex.com for 1:1 and transactional; getworkflex.com for outbound</div>
+      <div class="comp-item"><strong>Continuous monitoring</strong> — DMARC reports, Postmaster, inbox placement tests, monthly reviews</div>
+      <div class="comp-item"><strong>No promotion, no pitching</strong> — emails should feel like they came from a curious, informed colleague. Not a sales tool.</div>
+      <div class="comp-item"><strong>Engineer for replies</strong> — a reply (even "not interested") is the most valuable signal we can generate. Design every email around getting one.</div>
+      <div class="comp-item"><strong>One accountable owner</strong> — with a clear mandate and enforced sending policy</div>
+    </div>
+  </div>
+
+  <div class="alert alert-amber" style="margin-bottom: 16px;">
+    <span class="alert-icon">💬</span>
+    <div>
+      <strong>The engagement signals we need to generate — and what to avoid</strong>
+      <p style="margin-bottom: 10px;">Mail servers score every email we send. High engagement = inbox. Low engagement = spam. There is no neutral.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px;">
+        <div>
+          <div style="font-size:11px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; color:#16a34a; margin-bottom:8px;">✓ Signals that help us</div>
+          <div style="font-size:13px; color:#444; line-height:1.6;">
+            Prospect <strong>replies</strong> — even "not for us right now"<br>
+            Prospect <strong>clicks a single link</strong> they actually wanted<br>
+            Prospect <strong>moves email to a folder</strong> (saves it)<br>
+            Prospect <strong>forwards to a colleague</strong><br>
+            Low <strong>unsubscribe</strong> and bounce rates
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; color:#dc2626; margin-bottom:8px;">✗ What kills our reputation</div>
+          <div style="font-size:13px; color:#444; line-height:1.6;">
+            Email <strong>opened but ignored</strong> — no action taken<br>
+            Email <strong>deleted without opening</strong><br>
+            <strong>Spam report</strong> — even one is very damaging<br>
+            <strong>Promotional tone</strong> that feels like a mass blast<br>
+            <strong>Many links</strong>, generic subject lines, no personalisation
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-amber">
+    <span class="alert-icon">💡</span>
+    <div>
+      <strong>Why this matters for WorkFlex specifically</strong>
+      <p>Our buyers — compliance officers, security managers, HR leaders — are the same people responsible for filtering spam at their organisations. We can't afford to look like spam. Every email is also a brand signal.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 05 RESOURCES -->
+<div class="slide" id="s5">
+  <div class="slide-num">05 / 06</div>
+  <div class="eyebrow">What we need</div>
+  <h2>Resources and ownership to make this stick</h2>
+
+  <div class="res-grid">
+    <div class="res-card">
+      <div class="res-card-title">🆕 Near-term: Sandra (joining June 1)</div>
+      <div class="res-card-body">Proposed: assign our incoming Marketing Manager to this project as her first focus. Scope: rewrite all email sequences in EN and DE, build the email sending handbook, run spam checker audits on content, support the test campaign. High-impact work that directly contributes to pipeline — and a strong way to onboard with context.</div>
+      <span class="tag tag-amber">Needs leadership approval</span>
+    </div>
+    <div class="res-card">
+      <div class="res-card-title">🔧 External: Senders — 3 months</div>
+      <div class="res-card-body">Already signed. Dame provides technical auditing, domain architecture guidance, monitoring setup, content review, and on-call support. $5,000 flat for the full engagement — no ongoing retainer. We own everything at the end.</div>
+      <span class="tag tag-green">Confirmed ✓</span>
+    </div>
+    <div class="res-card">
+      <div class="res-card-title">🏠 Long-term: One internal owner</div>
+      <div class="res-card-body">Email health needs a single accountable person — not split across Marketing, Sales, and IT. Recommended: RevOps or Marketing Operations. This person sets and enforces sending policy, owns domain strategy, and monitors health monthly.</div>
+      <span class="tag tag-orange">Decision needed</span>
+    </div>
+    <div class="res-card">
+      <div class="res-card-title">📋 Email Sending Policy (1 page)</div>
+      <div class="res-card-body">One enforced document covering: volume limits per rep per day, link rules, tone standards, banned practices, content refresh cadence, and GDPR rules. This single document solves ~60% of our problems because right now nobody knows what the rules are.</div>
+      <span class="tag tag-grey">To be written</span>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Responsibility</th>
+        <th>Owner</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Domain & DNS strategy</td><td>RevOps / MarOps</td><td>Accountable</td></tr>
+      <tr><td>DNS execution</td><td>Steffen / IT</td><td>Executes on request</td></tr>
+      <tr><td>Marketing sequences</td><td>Marketing (Sandra)</td><td>Owns content</td></tr>
+      <tr><td>Sales sequences</td><td>Sales Enablement</td><td>Contributes, follows policy</td></tr>
+      <tr><td>Platform / transactional email</td><td>Engineering</td><td>Follows policy</td></tr>
+      <tr><td>Sending policy enforcement</td><td>RevOps / MarOps</td><td>Sets & enforces</td></tr>
+      <tr><td>Monthly health reporting</td><td>RevOps / MarOps</td><td>Reports to leadership</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 06 NEXT STEPS -->
+<div class="slide" id="s6">
+  <div class="slide-num">06 / 06</div>
+  <div class="eyebrow">Immediate priorities</div>
+  <h2>What needs to happen next</h2>
+
+  <div class="next-list">
+    <div class="next-item">
+      <div class="next-num">1</div>
+      <div>
+        <div class="next-title">Run the test send campaign</div>
+        <div class="next-body">Send a reply-oriented email to 500–1,000 recently engaged contacts (last 30 days). Minimal links, soft CTA, no templates. Goal: generate positive engagement signals to rebuild domain reputation.</div>
+        <div class="next-owner">→ Marketing (Anne + Sandra)</div>
+      </div>
+    </div>
+    <div class="next-item">
+      <div class="next-num">2</div>
+      <div>
+        <div class="next-title">Rewrite all email sequences</div>
+        <div class="next-body">Treat every existing template as burned. Full rewrite in English and German — new structure, new tone, spam-checked, reply-oriented. Priority: inbound follow-up sequences (webinar, LinkedIn, Google ads) as these are still running.</div>
+        <div class="next-owner">→ Sandra Winkler (Marketing Manager, joining June 1)</div>
+      </div>
+    </div>
+    <div class="next-item">
+      <div class="next-num">3</div>
+      <div>
+        <div class="next-title">Write the Email Sending Policy</div>
+        <div class="next-body">One document shared with all teams — volume limits, link rules, tone standards, banned practices, content refresh cadence. Prevents the next "Ivan incident" (rep blocked by Microsoft for sending 250 emails at once).</div>
+        <div class="next-owner">→ Outbound: RevOps (Leon) + Sales (Ben) &nbsp;·&nbsp; Inbound: RevOps (Leon) + Marketing (Sandra W / Anne)</div>
+      </div>
+    </div>
+    <div class="next-item">
+      <div class="next-num">4</div>
+      <div>
+        <div class="next-title">Appoint the long-term email owner</div>
+        <div class="next-body">Name one person accountable for email health as an ongoing function — not just a project. Prevents the same problems recurring as the sales team scales to 50+.</div>
+        <div class="next-owner">→ Leadership decision needed</div>
+      </div>
+    </div>
+    <div class="next-item">
+      <div class="next-num">5</div>
+      <div>
+        <div class="next-title">Add domain whitelist step to client onboarding</div>
+        <div class="next-body">New clients should ask their IT team to whitelist our sending domains at onboarding. Eliminates client-side delivery failures entirely for companies that do it. Needs a template message and a place in the onboarding flow.</div>
+        <div class="next-owner">→ Cara / CS team</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WorkFlex — Email Health Project</span>
+    <span>Questions → Liva (project lead) or Leon (RevOps)</span>
+  </div>
+</div>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav-link');
+  const slides = document.querySelectorAll('.slide');
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio > 0.4) {
+        navLinks.forEach(l => {
+          l.classList.remove('active');
+          if (l.getAttribute('href') === '#' + e.target.id) l.classList.add('active');
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  slides.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
