@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkFlex — Email Deliverability Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f9f8f6;
+    color: #1a1a1a;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .container { max-width: 640px; width: 100%; }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d94f2b;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .lede {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.65;
+    margin-bottom: 40px;
+  }
+  .updates { display: flex; flex-direction: column; gap: 14px; }
+  .update {
+    display: block;
+    background: #fff;
+    border: 1px solid #e8e5e0;
+    border-radius: 12px;
+    padding: 24px 28px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.15s;
+  }
+  .update:hover {
+    border-color: #d94f2b;
+    box-shadow: 0 4px 12px rgba(217, 79, 43, 0.08);
+    transform: translateY(-1px);
+  }
+  .update-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .update-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #d94f2b;
+    background: #fff3ee;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+  .update-date {
+    font-size: 12px;
+    color: #aaa;
+    font-weight: 500;
+  }
+  .update-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1a1a1a;
+    letter-spacing: -0.01em;
+  }
+  .update-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.55;
+  }
+  .update.latest { border-color: #1a1a1a; background: #1a1a1a; color: #fff; }
+  .update.latest .update-title { color: #fff; }
+  .update.latest .update-desc { color: rgba(255,255,255,0.7); }
+  .update.latest .update-num { background: #d94f2b; color: #fff; }
+  .update.latest .update-date { color: rgba(255,255,255,0.5); }
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid #e8e5e0;
+    font-size: 12px;
+    color: #aaa;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="eyebrow">WorkFlex Internal</div>
+  <h1>Email Deliverability Project</h1>
+  <p class="lede">A project to understand, fix, and prevent recurring problems with WorkFlex's email reputation. Below are the briefs shared with the team to date.</p>
+
+  <div class="updates">
+    <a href="update-2.html" class="update latest">
+      <div class="update-header">
+        <span class="update-num">Update #2 · Latest</span>
+        <span class="update-date">June 2026</span>
+      </div>
+      <div class="update-title">Findings, progress, and what still needs fixing</div>
+      <div class="update-desc">Key findings from our deliverability consultant, the harming factors we've identified, what we've already fixed, and the open work ahead.</div>
+    </a>
+
+    <a href="update-1.html" class="update">
+      <div class="update-header">
+        <span class="update-num">Update #1</span>
+        <span class="update-date">May 2026</span>
+      </div>
+      <div class="update-title">Initial team brief</div>
+      <div class="update-desc">First overview of the project — what email deliverability means, the three dimensions of the problem, and our initial plan.</div>
+    </a>
+  </div>
+
+  <div class="footer">Questions → Liva (project lead) or Leon (RevOps)</div>
+</div>
+</body>
+</html>
